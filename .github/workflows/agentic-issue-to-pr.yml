@@ -84,7 +84,7 @@ jobs:
             exit 1
           fi
 
-          if [ ! -f ".github/scripts/validate_bias_report.py" ]; then
+          if [ ! -f "scripts/validate_bias_report.py" ]; then
             echo "Bias validation script is missing."
             exit 1
           fi
@@ -240,7 +240,7 @@ jobs:
       - name: Validate bias review
         shell: bash
         run: |
-          python .github/scripts/validate_bias_report.py \
+          python scripts/validate_bias_report.py \
             .agent-work/review.md
 
       # --------------------------------------------------
