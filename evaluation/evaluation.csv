@@ -1,4 +1,3 @@
-
 net_income,requested_amount,expected_suggested,expected_maximum,expected_status
 90000,30000,30000,45000,ACCEPT
 90000,40000,30000,45000,ACCEPT

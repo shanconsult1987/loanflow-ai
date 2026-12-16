@@ -1,10 +1,63 @@
 import sqlite3
+import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import app as loan_app
+
+
+class DatabaseConnectionTests(unittest.TestCase):
+    def setUp(self):
+        directory = self.enterContext(tempfile.TemporaryDirectory())
+        self.database = str(Path(directory) / "test.db")
+        self.enterContext(patch.object(loan_app, "DB", self.database))
+
+    def test_commits_and_closes_connection(self):
+        with loan_app.connect() as db:
+            self.addCleanup(db.close)
+            db.execute("CREATE TABLE example (value INTEGER)")
+            db.execute("INSERT INTO example VALUES (?)", (1,))
+
+        with self.assertRaises(sqlite3.ProgrammingError):
+            db.execute("SELECT 1")
+
+        verification = sqlite3.connect(self.database)
+        self.addCleanup(verification.close)
+        self.assertEqual(
+            verification.execute("SELECT value FROM example").fetchone()[0], 1
+        )
+
+    def test_rolls_back_and_closes_connection_on_failure(self):
+        with loan_app.connect() as setup:
+            self.addCleanup(setup.close)
+            setup.execute("CREATE TABLE example (value INTEGER)")
+
+        with self.assertRaisesRegex(RuntimeError, "transaction failed"):
+            with loan_app.connect() as db:
+                self.addCleanup(db.close)
+                db.execute("INSERT INTO example VALUES (?)", (1,))
+                raise RuntimeError("transaction failed")
+
+        with self.assertRaises(sqlite3.ProgrammingError):
+            db.execute("SELECT 1")
+
+        verification = sqlite3.connect(self.database)
+        self.addCleanup(verification.close)
+        self.assertEqual(
+            verification.execute("SELECT COUNT(*) FROM example").fetchone()[0], 0
+        )
+
+    def test_closes_connection_when_setup_fails(self):
+        connection = Mock()
+        connection.execute.side_effect = sqlite3.OperationalError("setup failed")
+        with patch.object(loan_app.sqlite3, "connect", return_value=connection):
+            with self.assertRaisesRegex(sqlite3.OperationalError, "setup failed"):
+                with loan_app.connect():
+                    self.fail("Connection setup should fail")
+
+        connection.close.assert_called_once()
 
 
 class LoanFlowApiTests(unittest.TestCase):

@@ -2,6 +2,7 @@
 import os
 import re
 import sqlite3
+from contextlib import closing, contextmanager
 from datetime import date, datetime
 from functools import wraps
 
@@ -44,11 +45,13 @@ TRANSLATIONS = {
 }
 
 
+@contextmanager
 def connect():
-    connection = sqlite3.connect(DB)
-    connection.row_factory = sqlite3.Row
-    connection.execute("PRAGMA foreign_keys = ON")
-    return connection
+    with closing(sqlite3.connect(DB)) as connection:
+        connection.row_factory = sqlite3.Row
+        connection.execute("PRAGMA foreign_keys = ON")
+        with connection:
+            yield connection
 
 
 def log_activity(customer_id, activity_type, description):

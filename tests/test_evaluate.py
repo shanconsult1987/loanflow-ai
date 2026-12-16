@@ -1,10 +1,31 @@
 import contextlib
 import io
+import subprocess
+import sys
+import tempfile
 import unittest
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, mock_open, patch
 
 from evaluation import evaluate
+
+
+class EvaluationImportTests(unittest.TestCase):
+    def test_direct_script_import_finds_application(self):
+        script = Path(__file__).resolve().parents[1] / "evaluation" / "evaluate.py"
+        result = subprocess.run(
+            [
+                sys.executable, "-I", "-c",
+                "import runpy, sys; sys.path.insert(0, sys.argv[2]); "
+                "runpy.run_path(sys.argv[1])",
+                str(script), str(script.parent),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
 
 
 class EvaluationTests(unittest.TestCase):
@@ -97,6 +118,61 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(evaluate.loan_app.DB, "original.db")
         self.temp.close.assert_called_once()
         self.remove.assert_called_once_with(self.temp.name)
+
+
+class EvaluationIntegrationTests(unittest.TestCase):
+    def setUp(self):
+        directory = self.enterContext(tempfile.TemporaryDirectory())
+        self.enterContext(patch.object(evaluate.loan_app, "DB", "original.db"))
+        self.enterContext(patch.dict(evaluate.loan_app.app.config, {"TESTING": True}))
+        self.temp_paths = []
+        original_temp = evaluate.tempfile.NamedTemporaryFile
+        original_connect = evaluate.loan_app.sqlite3.connect
+
+        def create_temp(*args, **kwargs):
+            temp = original_temp(*args, dir=directory, **kwargs)
+            self.temp_paths.append(temp.name)
+            return temp
+
+        def create_connection(*args, **kwargs):
+            connection = original_connect(*args, **kwargs)
+            self.addCleanup(connection.close)
+            return connection
+
+        self.enterContext(patch.object(
+            evaluate.tempfile, "NamedTemporaryFile", side_effect=create_temp
+        ))
+        self.enterContext(patch.object(
+            evaluate.loan_app.sqlite3, "connect", side_effect=create_connection
+        ))
+
+    def test_real_evaluation_passes_and_removes_temporary_database(self):
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            result = evaluate.run_evaluation()
+
+        self.assertTrue(result)
+        self.assertIn("Passed: 7", output.getvalue())
+        self.assertIn("Failed: 0", output.getvalue())
+        self.assertEqual(evaluate.loan_app.DB, "original.db")
+        self.assertEqual(len(self.temp_paths), 1)
+        self.assertFalse(Path(self.temp_paths[0]).exists())
+
+    def test_initialization_failure_is_not_masked_by_cleanup(self):
+        original_initialize = evaluate.loan_app.initialize_database
+
+        def fail_initialization():
+            original_initialize()
+            raise RuntimeError("initialization failed")
+
+        with patch.object(
+            evaluate.loan_app, "initialize_database", side_effect=fail_initialization
+        ):
+            with self.assertRaisesRegex(RuntimeError, "initialization failed"):
+                evaluate.run_evaluation()
+
+        self.assertEqual(evaluate.loan_app.DB, "original.db")
+        self.assertEqual(len(self.temp_paths), 1)
+        self.assertFalse(Path(self.temp_paths[0]).exists())
 
 
 if __name__ == "__main__":

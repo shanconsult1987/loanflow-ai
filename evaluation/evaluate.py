@@ -1,7 +1,12 @@
 
 import csv
 import os
+import sys
 import tempfile
+from pathlib import Path
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import app as loan_app
 
@@ -30,7 +35,7 @@ def run_evaluation():
         passed = 0
         failed = 0
 
-        with open("tests/evaluation.csv", newline="") as file:
+        with open("evaluation/evaluation.csv", newline="") as file:
             rows = csv.DictReader(file)
 
             for index, row in enumerate(rows, start=1):
@@ -41,7 +46,7 @@ def run_evaluation():
                     "/api/customers",
                     json={
                         "first_name": "Eval",
-                        "last_name": f"User{index}",
+                        "last_name": "User",
                         "date_of_birth": "1990-05-15",
                         "address": "Evaluation Street",
                         "phone": "9876543210",

@@ -46,3 +46,17 @@ attribute 'get_loader'`.
 The LoanFlow MCP server uses the same virtual environment. Install
 `requirements.txt` before starting the `loanflow` server from the MCP
 configuration; the server entry point is `mcp/server.py`.
+
+## Validation
+
+Run from the repository root using the same virtual environment:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -v
+.\.venv\Scripts\python.exe evaluation\evaluate.py
+```
+
+The evaluation uses a temporary SQLite database, restores the application's
+database path afterward, and deletes the temporary file. Database connections
+commit or roll back and then close when their context exits, releasing file
+handles before cleanup on Windows.
