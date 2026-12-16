@@ -21,21 +21,21 @@ DB = "loanflow.db"
 
 TRANSLATIONS = {
     "en": {
-        "title": "LoanFlow AI",
+        "title": "Loan Application Management",
         "welcome": "Welcome",
         "search": "Search Customer",
         "apply": "Apply for Loan",
         "history": "Loan History"
     },
     "es": {
-        "title": "LoanFlow AI",
+        "title": "Gestión de solicitudes de préstamo",
         "welcome": "Bienvenido",
         "search": "Buscar Cliente",
         "apply": "Solicitar Préstamo",
         "history": "Historial de Préstamos"
     },
     "fr": {
-        "title": "LoanFlow AI",
+        "title": "Gestion des demandes de prêt",
         "welcome": "Bienvenue",
         "search": "Rechercher un client",
         "apply": "Demander un prêt",
