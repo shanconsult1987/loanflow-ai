@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LoanFlow AI</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header>
+    <h1>LoanFlow AI</h1>
+    <p>Responsible Loan Origination</p>
+</header>
+
+<main>
+    <section id="login-panel" class="panel">
+        <h2>Employee Login</h2>
+
+        <label>Username</label>
+        <input id="username" value="employee1">
+
+        <label>Four-digit PIN</label>
+        <input id="pin" type="password" maxlength="4">
+
+        <label>Language</label>
+        <select id="language">
+            <option value="en">English</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+        </select>
+
+        <button onclick="login()">Sign in</button>
+    </section>
+
+    <section id="dashboard" class="hidden">
+        <h2 id="welcome">Welcome</h2>
+
+        <button onclick="logout()">Logout</button>
+
+        <nav>
+            <button onclick="show('search-panel')">
+                Customer Search
+            </button>
+            <button onclick="show('customer-panel')">
+                New Customer
+            </button>
+            <button onclick="show('employment-panel')">
+                Employment
+            </button>
+            <button onclick="show('loan-panel')">
+                Loan Application
+            </button>
+        </nav>
+
+        <section id="search-panel" class="panel">
+            <h3>Search Customer</h3>
+
+            <input id="search-first" placeholder="First name">
+            <input id="search-last" placeholder="Last name">
+            <input id="search-dob" type="date">
+
+            <button onclick="searchCustomer()">Search</button>
+            <div id="search-results"></div>
+        </section>
+
+        <section id="customer-panel" class="panel">
+            <h3>Register Customer</h3>
+
+            <input id="first" placeholder="First name">
+            <input id="last" placeholder="Last name">
+            <input id="dob" type="date">
+            <input id="address" placeholder="Address">
+            <input id="phone" placeholder="Phone">
+            <input id="email" type="email" placeholder="Email">
+
+            <button onclick="createCustomer()">Register</button>
+        </section>
+
+        <section id="employment-panel" class="panel">
+            <h3>Employment Information</h3>
+
+            <input id="customer-id" type="number"
+                   placeholder="Customer ID">
+            <input id="company" placeholder="Company name">
+            <input id="income" type="number"
+                   placeholder="Monthly net income">
+            <input id="salary-date" type="date">
+
+            <button onclick="saveEmployment()">Save Employment</button>
+            <div id="employment-result"></div>
+        </section>
+
+        <section id="loan-panel" class="panel">
+            <h3>Loan Application</h3>
+
+            <input id="loan-customer-id" type="number"
+                   placeholder="Customer ID">
+            <input id="employment-id" type="number"
+                   placeholder="Employment ID">
+            <input id="amount" type="number"
+                   placeholder="Requested amount">
+
+            <button onclick="applyLoan()">Submit Application</button>
+            <div id="loan-result"></div>
+        </section>
+
+        <section class="panel">
+            <h3>Customer History</h3>
+            <input id="history-id" type="number"
+                   placeholder="Customer ID">
+            <button onclick="loadHistory()">View History</button>
+            <pre id="history-result"></pre>
+        </section>
+
+        <p id="message"></p>
+    </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
