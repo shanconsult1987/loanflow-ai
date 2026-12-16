@@ -1,4 +1,3 @@
-
 ---
 name: loanflow-reviewer
 description: Reviews Python changes for correctness, quality, fairness, and responsible AI concerns.
