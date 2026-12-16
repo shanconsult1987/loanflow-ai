@@ -1,4 +1,3 @@
-
 ---
 name: loanflow-planner
 description: Plans small, focused Python application changes from GitHub Issues.

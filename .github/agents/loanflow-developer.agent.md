@@ -1,4 +1,3 @@
-
 ---
 name: loanflow-developer
 description: Implements planned Python application changes and adds unit tests.
