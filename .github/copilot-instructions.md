@@ -1,38 +1,41 @@
 
-# LoanFlow Copilot Instructions
+# LoanFlow Repository Instructions
 
-You are working on LoanFlow AI.
+You are working in an existing Python application.
 
-## Technology constraints
+## General rules
 
-- Use Python and Flask.
-- Use SQLite for persistence.
-- Use HTML, CSS and vanilla JavaScript.
-- Avoid unnecessary dependencies.
-- Do not introduce microservices.
-- Keep the application simple.
+- Inspect the existing repository before making changes.
+- Do not create a new application or replace the existing application.
+- Keep changes small and focused on the GitHub Issue.
+- Follow the existing project structure and coding style.
+- Do not invent business rules.
+- Do not introduce unnecessary packages or frameworks.
+- Do not add API keys, passwords, tokens, or secrets to files.
+- Do not modify GitHub workflow, agent, or evaluation configuration
+  unless the Issue explicitly requests it.
 
-## Engineering requirements
+## Python rules
 
-- Validate all user inputs.
-- Keep business rules deterministic.
-- Use parameterized SQL.
-- Never expose PINs or sensitive customer data.
-- Write tests for business logic.
-- Document important decisions.
+- Use the Python version configured in GitHub Actions.
+- Add or update unit tests for changed functionality.
+- Preserve existing functionality.
+- Use clear variable and function names.
+- Handle invalid inputs appropriately.
 
-## Loan rules
+## Responsible AI rules
 
-Suggested loan amount:
-Net income divided by three, rounded to nearest whole number.
+- Do not introduce decisions based on sensitive personal attributes.
+- Do not assume a proxy variable is fair simply because it is
+  not explicitly a sensitive attribute.
+- Do not invent loan eligibility rules.
+- Explain decision logic using documented business requirements.
+- Flag missing fairness evidence for human review.
 
-Maximum loan amount:
-Net income divided by two.
+## Validation
 
-## Agent boundaries
+Run the available Python unit tests:
 
-Do not approve a loan automatically.
+python -m unittest discover -v
 
-Do not change financial rules without explicit human approval.
-
-Produce plans and test evidence before declaring work complete.
+Report any tests that cannot be executed.

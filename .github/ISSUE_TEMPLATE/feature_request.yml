@@ -1,0 +1,52 @@
+
+name: Feature Request
+description: Submit a feature for the LoanFlow agentic development workflow.
+title: "[FEATURE] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the feature you want the Planner,
+        Developer and Reviewer agents to work on.
+
+  - type: textarea
+    id: requirement
+    attributes:
+      label: What do you want to implement?
+      description: Describe the requested feature.
+      placeholder: Add a clear explanation to the existing loan eligibility result.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: Explain what the application should do.
+      placeholder: Display the existing eligibility result with an understandable explanation.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List the conditions for completing this feature.
+      placeholder: |
+        - Display the eligibility result.
+        - Explain the result using existing documented rules.
+        - Preserve existing functionality.
+        - Add or update unit tests.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - Low
+        - Medium
+        - High
+    validations:
+      required: true
