@@ -42,3 +42,7 @@ Use the virtual-environment interpreter for both installation and startup.
 The project requires Flask 3.1 or newer; an older global Flask installation
 may fail on Python 3.14 with `AttributeError: module 'pkgutil' has no
 attribute 'get_loader'`.
+
+The LoanFlow MCP server uses the same virtual environment. Install
+`requirements.txt` before starting the `loanflow` server from the MCP
+configuration; the server entry point is `mcp/server.py`.

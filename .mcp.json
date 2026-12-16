@@ -1,0 +1,20 @@
+
+{
+  "mcpServers": {
+    "loanflow": {
+      "type": "stdio",
+      "command": "C:\\Users\\shivensingh\\loanflow-ai\\.venv\\Scripts\\python.exe",
+      "args": [
+        "C:\\Users\\shivensingh\\loanflow-ai\\mcp\\server.py"
+      ],
+      "tools": [
+        "register_loan",
+        "calculate_emi",
+        "check_loan_eligibility",
+        "get_loan_application",
+        "list_loan_applications",
+        "check_repository_prs"
+      ]
+    }
+  }
+}
